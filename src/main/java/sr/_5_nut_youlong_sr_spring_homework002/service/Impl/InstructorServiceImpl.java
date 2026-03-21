@@ -55,7 +55,6 @@ public class InstructorServiceImpl implements InstructorService {
 
     @Override
     public Boolean deleteInstructorById(Integer id) {
-
         return instructorRepository.deleteInstructorById(id);
     }
 

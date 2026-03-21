@@ -20,7 +20,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class StudentControllerImpl implements StudentController {
 
-    StudentService studentService;
+    private final StudentService studentService;
+
     @Override
     public ResponseEntity<ApiResponse<Optional<Student>>> getStudentById(Integer id) {
         return null;
@@ -32,20 +33,17 @@ public class StudentControllerImpl implements StudentController {
     }
 
     @Override
-    public ResponseEntity<ApiResponse> deleteStudentById(Integer id) {
+    public ResponseEntity<ApiResponse<Void>> deleteStudentById(Integer id) {
         return null;
     }
 
-
-    @GetMapping
-    @Description("Get all students")
     @Override
     public ResponseEntity<ApiResponse<List<Student>>> getAllStudent(Integer page, Integer size) {
         return null;
     }
 
     @Override
-    public ResponseEntity<ApiResponse<Optional<Student>>> addStudent(StudentRequest studentRequest) {
+    public ResponseEntity<ApiResponse<Student>> addStudent(StudentRequest studentRequest) {
         return null;
     }
 }

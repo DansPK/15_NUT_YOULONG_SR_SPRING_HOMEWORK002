@@ -5,7 +5,7 @@ create table if not exists students(
     student_id SERIAL PRIMARY KEY,
     student_name varchar(255) NOT NULL,
     email varchar(255) NOT NULL  ,
-    phone_number INTEGER
+    phone_number varchar(14)
 );
 
 create table if not exists  instructors(

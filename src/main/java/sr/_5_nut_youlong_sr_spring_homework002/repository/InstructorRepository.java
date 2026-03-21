@@ -37,16 +37,20 @@ public interface InstructorRepository {
 
     @ResultMap("instructorMapper")
     @Select("""
-             WITH updated AS (
              UPDATE instructors SET instructor_name = #{req.instructorName},
              email = #{req.email}
              WHERE instructor_id = #{id}
              RETURNING *
-             )
-             SELECT * FROM updated;
            """)
-    Optional<Instructor> updateInstructorById(@Param("id") Integer id, @Param("req") InstructorRequest instructorRequest);
+    Optional<Instructor> updateInstructorById(Integer id, @Param("req") InstructorRequest instructorRequest);
 
+    @ResultMap("instructorMapper")
+    @Delete("""
+    DELETE FROM instructors WHERE instructor_id = #{id}
+      """)
     Boolean deleteInstructorById(Integer id);
+
+
+
 }
 
