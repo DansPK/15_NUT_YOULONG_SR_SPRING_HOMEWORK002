@@ -34,10 +34,31 @@ public interface StudentRepository {
     Optional<Student> getStudentById(Integer id);
 
 
+    @ResultMap("StudentMapper")
+    @Select("""
+    INSERT INTO students (student_name, email, phone_number)
+    VALUES (#{req.studentName}, #{req.email}, #{req.phoneNumber})
+    RETURNING *
+    """)
+    Student addStudent(@Param("req") StudentRequest studentRequest);
+
+
+
+    @ResultMap("StudentMapper")
+    @Delete("""
+    DELETE FROM students WHERE student_id = #{id}
+      """)
+    Boolean deleteStudentById(Integer id);
+
 
     @ResultMap("StudentMapper")
     @Select("""
-        SELECT * FROM students WHERE student_id = #{id}
+    UPDATE students
+    SET student_name = #{req.studentName},
+        email = #{req.email},
+        phone_number = #{req.phoneNumber}
+    WHERE student_id = #{id}
+    RETURNING *
     """)
-    Student addStudent(StudentRequest studentRequest);
+    Optional<Student> updateStudentById(Integer id, @Param("req") StudentRequest studentRequest);
 }

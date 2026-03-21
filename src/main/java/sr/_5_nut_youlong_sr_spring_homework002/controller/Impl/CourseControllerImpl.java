@@ -28,7 +28,7 @@ public class CourseControllerImpl implements CourseController {
 
 
     @GetMapping("/{courseId}")
-    @Operation(summary = "Get course By ID")
+    @Operation(summary = "Get course by ID")
     @Override
     public ResponseEntity<ApiResponse<Optional<Course>>> getCourseById(@PathVariable("courseId") Integer id) {
 
@@ -45,7 +45,7 @@ public class CourseControllerImpl implements CourseController {
 
 
     @PutMapping("/{courseId}")
-    @Operation(summary = "Update Course by ID")
+    @Operation(summary = "Update course by ID")
     @Override
     public ResponseEntity<ApiResponse<Optional<Course>>> updateCourseById(@PathVariable("courseId") Integer id, @RequestBody CourseRequest courseRequest) {
 
@@ -69,7 +69,7 @@ public class CourseControllerImpl implements CourseController {
 
 
     @DeleteMapping("/{courseId}")
-    @Operation(summary = "Delete Course By ID")
+    @Operation(summary = "Delete course by ID")
     @Override
     public ResponseEntity<ApiResponse<Void>> deleteCourseById(@PathVariable("courseId") Integer id) {
         Boolean isDeleted = courseService.deleteCourseById(id);
@@ -83,7 +83,7 @@ public class CourseControllerImpl implements CourseController {
 
 
     @GetMapping
-    @Operation(summary = "Get all Course ")
+    @Operation(summary = "Get all Courses")
     @Override
     public ResponseEntity<ApiResponse<List<Course>>> getAllCourse(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
         return ResponseEntity.ok(ResponseUtil.success("Courses Fetch Successfully",courseService.getAllCourse(page,size), HttpStatus.OK));
@@ -91,7 +91,7 @@ public class CourseControllerImpl implements CourseController {
     }
 
     @PostMapping
-    @Operation(summary = "Add Course")
+    @Operation(summary = "Create a new Courses")
     @Override
     public ResponseEntity<ApiResponse<Course>> addCourse(@RequestBody CourseRequest courseRequest) {
         Optional<Instructor> existInstructor = instructorService.getInstructorById(courseRequest.getInstructorId());

@@ -29,7 +29,3 @@ create table if not exists student_course(
   CONSTRAINT fk_course foreign key (course_id) references courses(course_id) ON DELETE CASCADE ON UPDATE CASCADE
 
 );
-
-TRUNCATE table students cascade ;
-
-ALTER TABLE students alter column phone_number type varchar(14);

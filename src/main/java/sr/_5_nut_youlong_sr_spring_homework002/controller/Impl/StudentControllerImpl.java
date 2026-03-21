@@ -9,6 +9,9 @@ import sr._5_nut_youlong_sr_spring_homework002.controller.StudentController;
 import sr._5_nut_youlong_sr_spring_homework002.models.entity.Student;
 import sr._5_nut_youlong_sr_spring_homework002.models.request.StudentRequest;
 import sr._5_nut_youlong_sr_spring_homework002.models.response.ApiResponse;
+import sr._5_nut_youlong_sr_spring_homework002.repository.CourseRepository;
+import sr._5_nut_youlong_sr_spring_homework002.repository.StudentRepository;
+import sr._5_nut_youlong_sr_spring_homework002.service.CourseService;
 import sr._5_nut_youlong_sr_spring_homework002.service.StudentService;
 import sr._5_nut_youlong_sr_spring_homework002.utils.ResponseUtil;
 
@@ -21,10 +24,11 @@ import java.util.Optional;
 public class StudentControllerImpl implements StudentController {
 
     private final StudentService studentService;
+    private final CourseService courseService;
 
 
     @GetMapping("/{studentId}")
-    @Operation(summary = "Get student By ID")
+    @Operation(summary = "Get student by ID")
     @Override
     public ResponseEntity<ApiResponse<Optional<Student>>> getStudentById(@PathVariable("studentId") Integer id) {
         Optional<Student> student = studentService.getStudentById(id);
@@ -38,18 +42,44 @@ public class StudentControllerImpl implements StudentController {
                         student,HttpStatus.OK));
     }
 
+
+    @PutMapping("/{studentId}")
+    @Operation(summary = "Update student by ID")
     @Override
-    public ResponseEntity<ApiResponse<Optional<Student>>> updateStudentById(Integer id, StudentRequest studentRequest) {
-        return null;
+    public ResponseEntity<ApiResponse<Optional<Student>>> updateStudentById(
+            @PathVariable("studentId") Integer id,
+            @RequestBody StudentRequest studentRequest) {
+
+        Optional<Student> isStuExisted = studentService.getStudentById(id);
+
+        if (isStuExisted.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(ResponseUtil.fail("Student not found with given ID", HttpStatus.NOT_FOUND));
+        }
+
+        if (checkExistedCourse(studentRequest)) return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ResponseUtil.fail("Course not found with given ID", HttpStatus.NOT_FOUND));
+
+        return ResponseEntity.ok(ResponseUtil.success("Student Update Successfully",
+                studentService.updateStudentById(id, studentRequest), HttpStatus.OK));
     }
 
+
+    @DeleteMapping("/{studentId}")
+    @Operation(summary = "Delete course by ID")
     @Override
-    public ResponseEntity<ApiResponse<Void>> deleteStudentById(Integer id) {
-        return null;
+    public ResponseEntity<ApiResponse<Void>> deleteStudentById(@PathVariable("studentId") Integer id) {
+        Boolean isDeleted = studentService.deleteStudentById(id);
+
+        if (isDeleted){
+
+            return ResponseEntity.status(HttpStatus.OK).body(ResponseUtil.successNoPayload("Student Delete Successfully", HttpStatus.OK));
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ResponseUtil.fail("No Student found with the given ID",HttpStatus.NOT_FOUND));
     }
 
     @GetMapping
-    @Operation(summary = "Get all Student")
+    @Operation(summary = "Get all students")
     @Override
     public ResponseEntity<ApiResponse<List<Student>>> getAllStudent(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
         return ResponseEntity.ok(ResponseUtil.success("Get All Student Successfully", studentService.getAllStudent(page, size), HttpStatus.OK));
@@ -57,9 +87,23 @@ public class StudentControllerImpl implements StudentController {
 
 
     @PostMapping
+    @Operation(summary = "Create a new student")
     @Override
     public ResponseEntity<ApiResponse<Student>> addStudent(@RequestBody StudentRequest studentRequest) {
 
-      return ResponseEntity.ok(ResponseUtil.success("Student Update Successfully", studentService.addStudent(studentRequest), HttpStatus.OK));
+        if (checkExistedCourse(studentRequest)) return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ResponseUtil.fail("Course not found with given ID", HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok(ResponseUtil.success("Student Update Successfully", studentService.addStudent(studentRequest), HttpStatus.OK));
+    }
+
+    private boolean checkExistedCourse(StudentRequest studentRequest) {
+        if (studentRequest.getCourseId() != null) {
+            for (Integer courseId : studentRequest.getCourseId()) {
+                if (!courseService.existsCourseById(courseId)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

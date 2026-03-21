@@ -19,4 +19,6 @@ public interface CourseService {
 
     Boolean deleteCourseById(Integer id);
 
+    Boolean existsCourseById(Integer courseId);
+
 }

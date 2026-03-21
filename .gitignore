@@ -1,3 +1,6 @@
+# ENV
+.env
+
 # Compiled class file
 *.class
 

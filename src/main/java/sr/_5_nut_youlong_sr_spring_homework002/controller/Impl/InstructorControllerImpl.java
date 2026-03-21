@@ -24,7 +24,7 @@ public class InstructorControllerImpl implements InstructorController {
 
 
     @GetMapping("/{instructorId}")
-    @Operation(summary = "Get Instructor by Id")
+    @Operation(summary = "Get instructor by ID")
     @Override
     public ResponseEntity<ApiResponse<Optional<Instructor>>> getInstructorById(@PathVariable("instructorId") Integer id) {
 
@@ -43,7 +43,7 @@ public class InstructorControllerImpl implements InstructorController {
 
 
     @PutMapping("/{instructorId}")
-    @Operation(summary = "Update Instructor by id")
+    @Operation(summary = "Update instructor by ID")
     @Override
     public ResponseEntity<ApiResponse<Optional<Instructor>>> updateInstructorById(@PathVariable("instructorId") Integer id, @RequestBody  InstructorRequest instructorRequest) {
         if (instructorService.updateInstructorById(id,instructorRequest).isEmpty()){
@@ -55,7 +55,7 @@ public class InstructorControllerImpl implements InstructorController {
 
 
     @DeleteMapping("/{instructorId}")
-    @Operation(summary = "Delete by Id")
+    @Operation(summary = "Delete instructor by ID")
     @Override
     public ResponseEntity<ApiResponse<Void>> deleteInstructorById(@PathVariable("instructorId") Integer id) {
 
@@ -77,7 +77,7 @@ public class InstructorControllerImpl implements InstructorController {
     }
 
     @PostMapping
-    @Operation(summary = "Add instructors")
+    @Operation(summary = "Create a new instructor")
     @Override
     public ResponseEntity<ApiResponse<Instructor>> addInstructor(InstructorRequest instructorRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ResponseUtil.success("Instructor add successfully",instructorService.addInstructor(instructorRequest),HttpStatus.OK)) ;

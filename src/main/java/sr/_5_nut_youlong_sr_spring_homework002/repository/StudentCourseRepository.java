@@ -12,12 +12,6 @@ public interface StudentCourseRepository {
     @Insert("INSERT INTO student_course (student_id, course_id) VALUES (#{studentId}, #{courseId})")
     void addStudentToCourse(Integer studentId, Integer courseId);
 
-    @Delete("DELETE FROM student_course WHERE student_id = #{studentId} AND course_id = #{courseId}")
-    void removeStudentFromCourse(Integer studentId, Integer courseId);
-
-    @Select("SELECT COUNT(*) > 0 FROM student_course WHERE student_id = #{studentId} AND course_id = #{courseId}")
-    boolean isAdded(Integer studentId, Integer courseId);
-
     @Results(id = "CourseByStudentMapper", value = {
             @Result(property = "courseId", column = "course_id"),
             @Result(property = "courseName", column = "course_name"),
@@ -33,4 +27,7 @@ public interface StudentCourseRepository {
     """)
     List<Course> getCoursesByStudentId(Integer studentId);
 
+
+    @Delete("DELETE FROM student_course WHERE student_id = #{studentId}")
+    void deleteByStudentId(Integer stuId);
 }

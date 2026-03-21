@@ -41,4 +41,9 @@ public class CourseServiceImpl implements CourseService {
     public Boolean deleteCourseById(Integer id) {
         return courseRepository.deleteCourseById(id);
     }
+
+    @Override
+    public Boolean existsCourseById(Integer courseId) {
+        return courseRepository.getCourseById(courseId).isPresent();
+    }
 }
